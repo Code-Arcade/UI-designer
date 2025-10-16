@@ -1,0 +1,454 @@
+/* Basic Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+/* Light Theme (Default) */
+body {
+    background-color: #ffffff;
+    color: #333333;
+    background-image: none;
+}
+
+body.dark-theme {
+    background-color: #0a0a0a;
+    color: #d4d4d4;
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(139, 0, 0, 0.1) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(139, 0, 0, 0.1) 0%, transparent 20%);
+}
+
+/* Light Theme */
+body.light-theme {
+    background-color: #ffffff;
+    color: #333333;
+    background-image: none;
+}
+
+/* Dark Theme Menu Bar (Default) */
+.menubar {
+    display: flex;
+    padding: 0 10px;
+    height: 30px;
+    align-items: center;
+}
+
+.menubar.dark-theme {
+    background-color: #2d2d30;
+    border-bottom: 1px solid #3f3f46;
+}
+
+/* Light Theme Menu Bar */
+.menubar.light-theme {
+    background-color: #e0e0e0;
+    border-bottom: 1px solid #cccccc;
+}
+
+.menu {
+    position: relative;
+    margin-right: 15px;
+}
+
+.menu-title {
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 3px;
+    user-select: none;
+}
+
+.menu-title:hover {
+    background-color: #3f3f46;
+}
+
+/* Theme Toggle */
+#theme-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: #3f3f46;
+    color: #d4d4d4;
+}
+
+#theme-toggle:hover {
+    background-color: #8b0000;
+    color: #ffffff;
+}
+
+/* Dark Theme Menu Dropdown (Default) */
+.menu-dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    border-radius: 3px;
+    min-width: 150px;
+    z-index: 1000;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.menu-dropdown.dark-theme {
+    background-color: #2d2d30;
+    border: 1px solid #3f3f46;
+}
+
+/* Light Theme Menu Dropdown */
+.menu-dropdown.light-theme {
+    background-color: #f5f5f5;
+    border: 1px solid #cccccc;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.menu:hover .menu-dropdown {
+    display: block;
+}
+
+/* Menu Items */
+.menu-item {
+    padding: 8px 15px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+/* Dark Theme Menu Items */
+.menu-item.dark-theme {
+    background-color: #2d2d30;
+}
+
+.menu-item.dark-theme:hover {
+    background-color: #3f3f46;
+}
+
+/* Light Theme Menu Items */
+.menu-item.light-theme {
+    background-color: #f5f5f5;
+}
+
+.menu-item.light-theme:hover {
+    background-color: #d0d0d0;
+}
+
+.container {
+    display: flex;
+    height: calc(100vh - 30px);
+    padding: 10px;
+    gap: 10px;
+}
+
+/* Dark Theme Panels (Default) */
+.panel {
+    border-radius: 4px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.panel.dark-theme {
+    background-color: #2d2d30;
+    border: 1px solid #3f3f46;
+}
+
+/* Light Theme Panels */
+.panel.light-theme {
+    background-color: #f5f5f5;
+    border: 1px solid #cccccc;
+}
+
+.toolbox {
+    width: 200px;
+}
+
+.canvas {
+    flex: 1;
+}
+
+.properties {
+    width: 250px;
+}
+
+.output {
+    width: 250px;
+    display: none; /* Hidden by default */
+}
+
+h2 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: #cccccc;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.components {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Dark Theme Components (Default) */
+.component {
+    padding: 10px;
+    border-radius: 3px;
+    cursor: grab;
+    user-select: none;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.component.dark-theme {
+    background-color: #333337;
+}
+
+.component.dark-theme:hover {
+    background-color: #3f3f46;
+    border-color: #8b0000;
+    box-shadow: 0 0 10px rgba(139, 0, 0, 0.7);
+}
+
+/* Light Theme Components */
+.component.light-theme {
+    background-color: #e0e0e0;
+}
+
+.component.light-theme:hover {
+    background-color: #d0d0d0;
+    border-color: #ff6b6b;
+    box-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
+}
+
+.component:active {
+    cursor: grabbing;
+}
+
+/* Dark Theme Canvas (Default) */
+.canvas-area {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    min-height: 400px;
+}
+
+.canvas-area.dark-theme {
+    background-color: #1e1e1e;
+    border: 1px solid #3f3f46;
+}
+
+/* Light Theme Canvas */
+.canvas-area.light-theme {
+    background-color: #f0f0f0;
+    border: 1px solid #cccccc;
+}
+
+/* Dark Theme Design Elements (Default) */
+.design-element {
+    position: absolute;
+    cursor: move;
+    border: 1px dashed transparent;
+    padding: 5px;
+}
+
+.design-element.dark-theme[data-type="panel"] {
+    background-color: rgba(51, 51, 55, 0.7);
+    border: 2px solid #8b0000;
+}
+
+.design-element.selected.dark-theme {
+    border-color: #0078d7;
+    outline: 1px solid #0078d7;
+}
+
+.design-element[data-type="panel"].selected.dark-theme {
+    border-color: #8b0000;
+    outline: 1px solid #8b0000;
+}
+
+.design-element:hover.dark-theme {
+    border-color: #0078d7;
+}
+
+/* Light Theme Design Elements */
+.design-element.light-theme[data-type="panel"] {
+    background-color: rgba(200, 200, 200, 0.7);
+    border: 2px solid #ff6b6b;
+}
+
+.design-element.selected.light-theme {
+    border-color: #0078d7;
+    outline: 1px solid #0078d7;
+}
+
+.design-element[data-type="panel"].selected.light-theme {
+    border-color: #ff6b6b;
+    outline: 1px solid #ff6b6b;
+}
+
+.design-element:hover.light-theme {
+    border-color: #0078d7;
+}
+
+.resize-handle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background-color: #0078d7;
+    border: 1px solid white;
+    border-radius: 50%;
+    z-index: 10;
+}
+
+.resize-handle.nw { top: -4px; left: -4px; cursor: nw-resize; }
+.resize-handle.ne { top: -4px; right: -4px; cursor: ne-resize; }
+.resize-handle.sw { bottom: -4px; left: -4px; cursor: sw-resize; }
+.resize-handle.se { bottom: -4px; right: -4px; cursor: se-resize; }
+
+#propertiesPanel {
+    flex: 1;
+    overflow-y: auto;
+}
+
+#outputPanel {
+    flex: 1;
+    overflow-y: auto;
+}
+
+#outputLog {
+    margin-top: 10px;
+    padding: 10px;
+    background-color: #1e1e1e;
+    border: 1px solid #3f3f46;
+    border-radius: 3px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    min-height: 100px;
+}
+
+/* Code Editor */
+.code-editor {
+    width: 400px;
+    display: none;
+}
+
+#codeEditorContainer {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+#codeEditor {
+    flex: 1;
+    background-color: #1e1e1e;
+    color: #d4d4d4;
+    border: 1px solid #3f3f46;
+    border-radius: 3px;
+    padding: 10px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    resize: none;
+    min-height: 300px;
+}
+
+.code-editor-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.code-editor-buttons button {
+    flex: 1;
+}
+
+.property-group {
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #3f3f46;
+}
+
+.property-group:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.property-group h3 {
+    font-size: 12px;
+    margin-bottom: 10px;
+    color: #cccccc;
+}
+
+.property-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.property-item label {
+    font-size: 12px;
+    color: #999999;
+}
+
+.property-item input, 
+.property-item select {
+    background-color: #333337;
+    border: 1px solid #3f3f46;
+    color: #d4d4d4;
+    padding: 4px 8px;
+    border-radius: 3px;
+    width: 120px;
+    font-size: 12px;
+}
+
+.property-item input:focus, 
+.property-item select:focus {
+    outline: none;
+    border-color: #0078d7;
+}
+
+.property-item input[type="color"] {
+    padding: 0;
+    height: 24px;
+}
+
+button {
+    background-color: #0078d7;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    background-color: #005a9e;
+}
+
+#exportZipBtn {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.guideline {
+    position: absolute;
+    background-color: rgba(0, 120, 215, 0.5);
+    z-index: 100;
+}
+
+/* Animation keyframes removed to prevent shaking effects */

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visual Studio-Style UI Designer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="light-theme">
+    <!-- Menu Bar -->
+    <div class="menubar light-theme">
+        <div class="menu">
+            <span class="menu-title">File</span>
+            <div class="menu-dropdown">
+                <div class="menu-item light-theme" id="new-project">New Project</div>
+                <div class="menu-item light-theme" id="open-project">Open Project</div>
+                <div class="menu-item light-theme" id="save-project">Save Project</div>
+                <div class="menu-item light-theme" id="export-html">Export as HTML</div>
+                <div class="menu-item light-theme" id="export-zip">Export as ZIP</div>
+                <div class="menu-item light-theme" id="exit-app">Exit</div>
+            </div>
+        </div>
+        <div class="menu">
+            <span class="menu-title">Edit</span>
+            <div class="menu-dropdown">
+                <div class="menu-item light-theme" id="undo-action">Undo</div>
+                <div class="menu-item light-theme" id="redo-action">Redo</div>
+                <div class="menu-item light-theme" id="cut-element">Cut</div>
+                <div class="menu-item light-theme" id="copy-element">Copy</div>
+                <div class="menu-item light-theme" id="paste-element">Paste</div>
+                <div class="menu-item light-theme" id="delete-element">Delete</div>
+            </div>
+        </div>
+        <div class="menu">
+            <span class="menu-title">View</span>
+            <div class="menu-dropdown">
+                <div class="menu-item light-theme" id="toolbox-toggle">Toolbox</div>
+                <div class="menu-item light-theme" id="properties-toggle">Properties</div>
+                <div class="menu-item light-theme" id="output-toggle">Output</div>
+                <div class="menu-item light-theme" id="code-view-toggle">Code View</div>
+                <div class="menu-item light-theme" id="fullscreen-toggle">Fullscreen</div>
+                <div class="menu-item light-theme" id="theme-dark">Dark Theme</div>
+                <div class="menu-item light-theme" id="theme-light">Light Theme</div>
+            </div>
+        </div>
+        <div class="menu">
+            <span class="menu-title">Tools</span>
+            <div class="menu-dropdown">
+                <div class="menu-item light-theme" id="snap-grid">Snap to Grid</div>
+                <div class="menu-item light-theme" id="align-tools">Alignment Tools</div>
+                <div class="menu-item light-theme" id="code-generator">Code Generator</div>
+            </div>
+        </div>
+        <div class="menu">
+            <span class="menu-title">Help</span>
+            <div class="menu-dropdown">
+                <div class="menu-item light-theme" id="documentation">Documentation</div>
+                <div class="menu-item light-theme" id="about-app">About</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <!-- Toolbox Panel -->
+        <div class="panel toolbox">
+            <h2>Toolbox</h2>
+            <div class="components">
+                <div class="component" draggable="true" data-type="button">Button</div>
+                <div class="component" draggable="true" data-type="textbox">Textbox</div>
+                <div class="component" draggable="true" data-type="label">Label</div>
+                <div class="component" draggable="true" data-type="checkbox">Checkbox</div>
+                <div class="component" draggable="true" data-type="radio">Radio Button</div>
+                <div class="component" draggable="true" data-type="input">Input Box</div>
+                <!-- Additional Windows Forms-like components -->
+                <div class="component" draggable="true" data-type="textarea">Text Area</div>
+                <div class="component" draggable="true" data-type="select">Dropdown List</div>
+                <div class="component" draggable="true" data-type="image">Image</div>
+                <div class="component" draggable="true" data-type="panel">Panel</div>
+                <div class="component" draggable="true" data-type="divider">Divider</div>
+                <div class="component" draggable="true" data-type="link">Link</div>
+            </div>
+        </div>
+
+        <!-- Designer Canvas -->
+        <div class="panel canvas">
+            <h2>Designer Canvas By CodeArcade</h2>
+            <div id="designCanvas" class="canvas-area light-theme">
+                <!-- Components will be dropped here -->
+            </div>
+        </div>
+
+        <!-- Properties Panel -->
+        <div class="panel properties">
+            <h2>Properties</h2>
+            <div id="propertiesPanel">
+                <p>Select an element to edit its properties</p>
+            </div>
+        </div>
+        
+        <!-- Code Editor Panel -->
+        <div class="panel code-editor" style="display: none;">
+            <h2>Code Editor</h2>
+            <div id="codeEditorContainer">
+                <textarea id="codeEditor" spellcheck="false"></textarea>
+                <div class="code-editor-buttons">
+                    <button id="saveCodeBtn">Save & Apply</button>
+                    <button id="toggleViewBtn">Switch to Design</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Output Panel -->
+        <div class="panel output">
+            <h2>Output</h2>
+            <div id="outputPanel">
+                <p>Output panel - Export options and logs will appear here</p>
+                <button id="exportZipBtn">Export as ZIP</button>
+                <div id="outputLog"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
